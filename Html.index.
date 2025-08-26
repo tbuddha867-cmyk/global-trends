@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍 Global Trends Hub</title>
+  <meta name="description" content="Global Trends Hub — Discover current global and Nepal-specific trends in music, fashion, technology, wellness, and lifestyle. Interactive, lightweight, and easy to use.">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f8f9fa; color: #333; }
+    header { background: #4f46e5; color: white; padding: 1rem; text-align: center; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .container { max-width: 900px; margin: 2rem auto; padding: 1rem; }
+    .search-bar { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 1rem; }
+    .card { background: white; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .card h2 { margin: 0 0 0.5rem 0; font-size: 1.2rem; color: #4f46e5; }
+    .tags { margin-top: 0.5rem; }
+    .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.8rem; margin-right: 0.3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Global Trends Hub</h1>
+    <p>See what the world and Nepal are into right now</p>
+  </header>
+
+  <div class="container">
+    <input type="text" id="search" class="search-bar" placeholder="Search trends...">
+
+    <div id="trend-list"></div>
+  </div>
+
+  <script>
+    const trends = [
+      { title: "AI Everywhere", desc: "People are using AI apps, chatbots, and image generators worldwide.", tags: ["Tech","AI"] },
+      { title: "K-Pop & Afrobeats", desc: "Global music trends dominated by K-pop and Afrobeats.", tags: ["Music","Culture"] },
+      { title: "Sustainable Living", desc: "Eco-friendly lifestyle choices and green energy.", tags: ["Lifestyle","Environment"] },
+      { title: "Boxing & UFC", desc: "Combat sports gaining attention worldwide.", tags: ["Sports"] },
+      { title: "Gaming & Esports", desc: "Gamers love battle royales and competitive streaming.", tags: ["Gaming"] },
+      { title: "Nepali Trends", desc: "In Nepal, people are into TikTok content, folk music, and football.", tags: ["Nepal","Culture"] }
+    ];
+
+    function renderTrends(filter="") {
+      const list = document.getElementById("trend-list");
+      list.innerHTML = "";
+      const filtered = trends.filter(t =>
+        t.title.toLowerCase().includes(filter.toLowerCase()) ||
+        t.desc.toLowerCase().includes(filter.toLowerCase()) ||
+        t.tags.some(tag => tag.toLowerCase().includes(filter.toLowerCase()))
+      );
+      filtered.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h2>${t.title}</h2>
+          <p>${t.desc}</p>
+          <div class="tags">${t.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("search").addEventListener("input", e => {
+      renderTrends(e.target.value);
+    });
+
+    renderTrends();
+  </script>
+</body>
+</html>
